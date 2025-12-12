@@ -34,3 +34,58 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Notes/Task
+
+#### Deliverables
+
+[ ] A simple React app that uses Apollo Client to fetch and display users from the
+GraphQL API.
+[ ] Proper TypeScript types for the GraphQL query response and variables.
+
+#### Documentation
+
+[ ] Please provide a README file with clear instructions on how to set up and run your project,
+as well as any other information that will help us understand your code.
+
+#### Submission
+
+Please submit your code as a ZIP file or a link to a GitHub repository. In the second interview
+stage with a team lead and software engineer, be prepared to present your solution and
+discuss your design choices.
+
+#### Example code
+
+```
+{
+  characters(page: 2) {
+    info {
+      count
+    }
+    results {
+      name
+      species
+      image
+    }
+
+  }
+}
+```
+
+## Todos
+
+[ ] Add Apollo Client.
+
+[ ] Add proper types
+
+[ ] Add pagination\*
+
+[ ] Quick layouts\*
+
+[ ] Tailwind for styling
+
+[ ] Add nice rendering\*
+
+[ ] Add state handling; loading, error, image loading slow connections
+
+\*Optional
