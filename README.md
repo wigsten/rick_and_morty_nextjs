@@ -90,6 +90,8 @@ discuss your design choices.
 
 [ ] Pre fetch next page
 
+[ ] Fix TS error
+
 \*Optional
 
 ### Note, DEP
