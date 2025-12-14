@@ -74,7 +74,7 @@ discuss your design choices.
 
 ## Todos
 
-[ ] Add Apollo Client.
+[x] Add Apollo Client.
 
 [ ] Add proper types
 
@@ -82,11 +82,13 @@ discuss your design choices.
 
 [ ] Quick layouts\*
 
-[ ] Tailwind for styling
+[x] Tailwind for styling
 
 [ ] Add nice rendering\*
 
-[ ] Add state handling; loading, error, image loading slow connections
+[x] Add state handling; loading, error, image loading slow connections
+
+[ ] Pre fetch next page
 
 \*Optional
 
