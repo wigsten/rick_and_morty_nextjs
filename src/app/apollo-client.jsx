@@ -1,11 +1,18 @@
 // todo MAKE TS
 import { ApolloClient, HttpLink, InMemoryCache, gql } from "@apollo/client";
 
-const createApolloClient = () => {
-  return new ApolloClient({
-    uri: "https://countries.trevorblades.com",
-    cache: new InMemoryCache(),
-  });
-};
+// const client = () => {
+//   return new ApolloClient({
+//     link: new HttpLink({ uri: "https://rickandmortyapi.com/graphql" }),
+//     cache: new InMemoryCache(),
+//   });
+// };
 
-export default createApolloClient;
+// export default client;
+
+const client = new ApolloClient({
+  link: new HttpLink({ uri: "https://rickandmortyapi.com/graphql" }),
+  cache: new InMemoryCache(),
+});
+
+ export default client;

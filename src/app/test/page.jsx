@@ -3,6 +3,8 @@
 import { ApolloClient, HttpLink, httpLink, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 import SubComp from './SubComp'
+import ApolloProviderWrapper from '../ApolloProviderWrapper'
+
 
 const client = new ApolloClient({
   link: new HttpLink({ uri: "https://rickandmortyapi.com/graphql" }),
@@ -11,9 +13,11 @@ const client = new ApolloClient({
 
 export default function Page() {
   return (
-    <ApolloProvider client={client}>
+    <ApolloProviderWrapper>
+    <>
       <>hi.</>
       <SubComp />
-    </ApolloProvider>
+    </>
+    </ApolloProviderWrapper>
   )
 }
