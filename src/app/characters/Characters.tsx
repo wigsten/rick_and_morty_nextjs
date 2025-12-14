@@ -39,8 +39,7 @@ const GET_CHARACTERS_QUERY: TypedDocumentNode<GetCharacterResult, GetCharacterVa
 
 export default function Characters() {
 
-  const [currentPage, setCurrentPage] = useState(0);
-  console.log('currentPage ', currentPage)
+  const [currentPage, setCurrentPage] = useState(1);
 
   const { loading, error, data } = useQuery<{
     characters: IResult,
@@ -89,10 +88,10 @@ export default function Characters() {
           </>
         </>}
         <div className="flex gap-4 my-5 align-middle items-center justify-self-center">
-          <button disabled={currentPage === 0} onClick={() => decrementPage()} className={`bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ${currentPage === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}>
+          <button disabled={currentPage === 1} onClick={() => decrementPage()} className={`bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ${currentPage === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}>
             Prev
           </button>
-          <span>Page: {currentPage + 1}</span>
+          <span>Page: {currentPage}</span>
           <button disabled={isLastPageOrEmpty} onClick={() => incrementPage()} className={`bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ${isLastPageOrEmpty ? 'opacity-50 cursor-not-allowed' : ''}`}>
             Next
           </button>
