@@ -89,3 +89,7 @@ discuss your design choices.
 [ ] Add state handling; loading, error, image loading slow connections
 
 \*Optional
+
+### Note, DEP
+
+- https://www.apollographql.com/blog/next-js-getting-started

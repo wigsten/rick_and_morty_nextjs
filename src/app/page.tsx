@@ -1,36 +1,26 @@
 'use client'
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
-// app/page.js or any Server Component
-const getPosts = async () => {
+const getPosts = async (props: any) => {
+  // { page: 0 }: { page: number }
+  console.log('what are my props ', props)
   const res = await fetch('https://rickandmortyapi.com/graphql', { // CONST 
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      // Include authorization header if needed
       // 'Authorization': `Bearer ${process.env.GRAPHQL_API_TOKEN}`,
     },
     body: JSON.stringify({
-      "query": "query { characters(page: 2, filter: { name: \"rick\" }) { info { count } results { name } } }"
-      // query: ` // TYPES 
-      //   query   
-      //     characters(page: 2, filter: { name: "rick" }) {
-      //       info {
-      //         count
-      //       }
-      //       results {
-      //         name
-      //       }
-      //     }
-      //     location(id: 1) {
-      //       id
-      //     }
-      //     episodesByIds(ids: [1, 2]) {
-      //       id
-      //     }
-      // `,
+      // filter: { name: \"rick\" }
+      "query": `query { 
+        characters(page: ${0}, ) 
+          { 
+            info { count, pages } 
+            results { name, image, species } 
+        } 
+        }`
     }),
   });
 
@@ -46,20 +36,50 @@ const getPosts = async () => {
 }
 
 export default function Home() {
+  // probably future implemenmtation
+  const [page, setPage] = useState(0)
+  const [charList, setCharList] = useState<any>(null)
+  // states // queryStack?
+  const [isLoading, setIsLoading] = useState(false)
+  const [isError, setIsError] = useState(false)
+  const TOTAL_ITEMS = 20;
 
   useEffect(() => {
     const fetchData = async () => {
-      const data = await getPosts()
-      const deets = await data.json()
+      setIsLoading(true)
 
-      console.log('data ', data, deets)
+      const res = await getPosts({ page })
+      if (!res.ok) setIsError(true)
+
+      const deets = await res.json()
+      setCharList(deets)
+
+      setIsLoading(false)
 
     }
+
     fetchData()
-  }, [])
+  }, [page])
+  const list = charList?.data?.characters.results
   return (
     <div>
-      App.
+      loading: {isLoading ? 'true' : 'false'}<br />
+      error: {isError ? 'true' : 'false'}<br />
+      charList: {!!list?.length && <>
+        <>
+          total chars: {charList?.data.characters?.info?.length}<br />
+          {/* CHAR INTERFACE */}
+          {list.map((char: any) => (
+            // start card
+            <div key={char.image}>
+              {char.name}
+              {char.species}
+              {char.image}
+              <Image placeholder="empty" loading="lazy" width="200" height="200" src={char.image} alt="" />
+            </div>
+          ))}
+        </>
+      </>}
     </div>
   );
 }
