@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ImageSkeletonWrapper from './ImageSkeletonWrapper'
+// import ImageSkeletonWrapper from './ImageSkeletonWrapper'
 
 export interface ISingleCard {
   name: string;
@@ -12,7 +12,7 @@ export default function SingleCard(props: ISingleCard) {
   return (
     <>
       <div className="max-w-sm rounded overflow-hidden shadow-lg">
-        <ImageSkeletonWrapper image={image} />
+        {/* <ImageSkeletonWrapper image={image} /> */}
         <Image width="200" height="200" className="w-full" src={image} alt="" />
         <div className="px-6 py-4">
           <div className="font-bold text-xl mb-2">{name}</div>

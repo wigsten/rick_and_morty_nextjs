@@ -25,7 +25,6 @@ export default function ImageSkeletonWrapper({ image }: { image: ISingleCard["im
         width={'200'}
         height={'200'}
         onLoad={() => {
-          console.log('does this fire')
           setIsLoaded(true)
         }}
       // style={{ display: isLoaded ? 'block' : 'none' }}

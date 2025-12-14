@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 
 const getPosts = async (props: any) => {
   // { page: 0 }: { page: number }
-  console.log('what are my props ', props)
   const res = await fetch('https://rickandmortyapi.com/graphql', { // CONST 
     method: 'POST',
     headers: {
