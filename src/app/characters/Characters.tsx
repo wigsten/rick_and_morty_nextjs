@@ -1,19 +1,17 @@
-import { gql } from "@apollo/client";
+import { gql, TypedDocumentNode } from "@apollo/client";
 import { useQuery } from "@apollo/client/react";
 import SingleCard from './SingleCard'
 import { useCallback, useState } from "react";
 
-// pass in page. 
-// 
+interface GetCharacterResult {
+  result: ISingleCharacter[];
+  info: IInfo
+}
 
-const GET_CHARACTERS_QUERY = gql`
-  query Characters($page: Int!) {
-    characters (page: $page) {
-      info {count, pages}
-      results {name, image, species}
-    }
-  }
-`;
+interface GetCharacterVariables {
+  page: number
+}
+
 interface ISingleCharacter {
   image: string;
   name: string;
@@ -26,14 +24,18 @@ interface IInfo {
 }
 
 interface IResult {
-  result: ISingleCharacter[];
+  results: ISingleCharacter[];
   info: IInfo
 }
 
-interface ICharacter {
-  characters: IResult
-}
-
+const GET_CHARACTERS_QUERY: TypedDocumentNode<GetCharacterResult, GetCharacterVariables> = gql`
+  query Characters($page: Int!) {
+    characters (page: $page) {
+      info {count, pages}
+      results {name, image, species}
+    }
+  }
+`;
 
 export default function Characters() {
 
@@ -41,10 +43,7 @@ export default function Characters() {
   console.log('currentPage ', currentPage)
 
   const { loading, error, data } = useQuery<{
-    data: {
-      characters: ICharacter,
-      info: IInfo
-    }
+    characters: IResult,
   }>(
     GET_CHARACTERS_QUERY,
     {
@@ -54,28 +53,24 @@ export default function Characters() {
     }
   );
   const incrementPage = useCallback(() => {
-    console.log('in clicking')
     const newVal = currentPage + 1
     setCurrentPage(newVal)
   }, [currentPage])
 
   const decrementPage = useCallback(() => {
-    console.log('de clicking')
     const newVal = currentPage - 1
     setCurrentPage(newVal)
   }, [currentPage])
 
   if (loading) return <p>Loading all characters...</p>;
+
   if (error) return <p>Error : {error.message}</p>;
 
   const allCharacters = data?.characters?.results
 
-
   const isLastPageOrEmpty = false
   // !data?.characters?.info?.pages <= 1
   // || (data?.characters?.info.pages === currentPage + 1) // last page
-
-  console.log('currentPage ', currentPage)
 
   return <>
     <div className="justify-self-center">
@@ -85,7 +80,7 @@ export default function Characters() {
         {!!allCharacters?.length && <>
           <>
             <h1 className="text-5xl">List of all characters</h1>
-            total chars: {data?.characters?.info?.length}<br />
+            total chars: {data?.characters?.info?.count}<br />
             <div className="grid grid-cols-4 gap-4">
               {allCharacters?.map((char: ISingleCharacter) => (
                 <SingleCard key={char.image} image={char.image} name={char.name} species={char.species} />
@@ -106,4 +101,3 @@ export default function Characters() {
     </div>
   </>
 }
-
