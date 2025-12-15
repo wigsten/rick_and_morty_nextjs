@@ -6,6 +6,7 @@ import { graphql } from '../../gql'
 import { AllCharactersWithPageQueryQuery, AllCharactersWithPageQueryQueryVariables } from "@/gql/graphql";
 
 
+// Todo: Move to a separate file
 const allCharactersWithPageDocument = graphql(`
   query allCharactersWithPageQuery($page: Int!) {
     characters (page: $page) {
@@ -29,6 +30,10 @@ export default function Characters() {
   );
 
   useEffect(() => {
+    // Pre-fetch next page to improve UX and perceived speed
+    // Could be removed if the current page is loaded
+    // via a query param instead 
+    // A query param could make the page shareable/linkable.
     client.query({
       query: allCharactersWithPageDocument,
       variables: {
@@ -52,6 +57,13 @@ export default function Characters() {
 
   const allCharacters = data?.characters?.results
   const info = data?.characters?.info
+
+  /**
+   * There is an overall loader at the title level.
+   * However we load current page and the next page on load
+   * to make it look appear more faster when navigating pages.
+   * 
+   */
 
   return <>
     <div className="justify-self-center">

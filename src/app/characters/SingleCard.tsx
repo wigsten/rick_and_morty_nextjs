@@ -8,6 +8,12 @@ export interface ISingleCard {
   image: string;
 }
 
+/**
+ * Todo: 
+ * This Partial <Character> is a temporary fix. 
+ * Docs allude to using Fragments but I'm keeping this like this for now. 
+ */
+
 export default function SingleCard(props: Partial<Character>) {
   const { name, species, image } = props
   return (

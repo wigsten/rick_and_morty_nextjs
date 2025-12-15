@@ -11,6 +11,11 @@ const BgSkeleton = () => (
   </div>
 )
 
+/**
+ * 
+ * Simple wrapper to show a skeleton while the image is loading
+ */
+
 export default function ImageSkeletonWrapper({ image }: { image: ISingleCard["image"] }) {
   const [isLoaded, setIsLoaded] = useState(false);
   return (
