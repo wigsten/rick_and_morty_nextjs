@@ -4,19 +4,15 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-- install all dependencies pnpm install
+- cd into `./app`
+- install all dependencies `pnpm install`
+- create a file `.env.local`
+- - add value `NEXT_PUBLIC_RICK_API_URL=https://rickandmortyapi.com/graphql`
+- run project with `pnpm dev`
 
-Then, run the development server:
+## For development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- make sure to run `pnpm codegen --watch` to ensure types are up to date
 
 ### Notes/Task
 
@@ -28,7 +24,7 @@ GraphQL API.
 
 #### Documentation
 
-[ ] Please provide a README file with clear instructions on how to set up and run your project,
+[x] Please provide a README file with clear instructions on how to set up and run your project,
 as well as any other information that will help us understand your code.
 
 #### Submission
@@ -61,19 +57,19 @@ discuss your design choices.
 
 [ ] Add proper types
 
-[ ] Add pagination\*
+[x] Add pagination\*
 
-[ ] Quick layouts\*
+[x] Quick layouts\*
 
 [x] Tailwind for styling
 
-[ ] Add nice rendering\*
+[X] Add nice rendering\*
 
 [x] Add state handling; loading, error, image loading slow connections
 
-[ ] Pre fetch next page
+[x] Pre fetch next page
 
-[ ] Fix TS error
+[x] Fix TS error
 
 \*Optional
 
