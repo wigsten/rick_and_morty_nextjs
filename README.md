@@ -6,7 +6,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 - cd into `./app`
 - install all dependencies `pnpm install`
-- create a file `.env.local`
+- create a file in root of ./app -> `.env.local`
 - - add value `NEXT_PUBLIC_RICK_API_URL=https://rickandmortyapi.com/graphql`
 - run project with `pnpm dev`
 
