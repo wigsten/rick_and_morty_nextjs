@@ -19,13 +19,15 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 App has been built with reasonable time spent but could improve or change direction depending on
 the task/brief. It has only been tested in dev mode but should support an e-2-e journey via
 vercel deployment or something similar.
-I have utilised the codegen tool that was recommended by the doc, and as a graphQL novice,
-but a typescript user; the implementation is pretty type safe.
+I have utilised the codegen tool to generate the types in place of TypeScript. The implementation
+is type safe.
 With more time I would probably have built a full pagination component, added some more
-specificity on each component, and broken down the app even more.
+specificity on each component (what it outputs etc), and broken down the app even more to a more
+granular level (eg seperate: the graph query, any loaders, and pagination component).
 The flatter the better, and easier to add unit tests.
-I did not use much AI tools as I wanted to try my own skills and learn about using graphQL,
-but I believe adding an LLM to help would have speed up the development.
+I did not use much AI tools as I wanted to try my own skills and learn about using graphQL as
+this is a technology I have only played with in the past.
+I believe adding an LLM to help would have speed up the development significantly.
 
 #### Deliverables
 
@@ -66,7 +68,7 @@ discuss your design choices.
 
 [x] Add Apollo Client.
 
-[ ] Add proper types
+[x] Add proper types
 
 [x] Add pagination\*
 
